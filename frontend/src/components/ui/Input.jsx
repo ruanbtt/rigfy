@@ -20,7 +20,7 @@ export const Input = React.forwardRef(({
       <input
         id={inputId}
         ref={ref}
-        className={`w-full border rounded-lg px-4 py-2.5 outline-none transition-all focus:ring-2 focus:ring-accent/30 ${
+        className={`w-full border rounded-lg px-4 py-2.5 outline-none transition-all text-slate-900 focus:ring-2 focus:ring-accent/30 ${
           error ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 'border-slate-200 focus:border-accent'
         } ${className}`}
         {...props}

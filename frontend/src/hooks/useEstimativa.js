@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { api } from '../lib/api';
 import toast from 'react-hot-toast';
+import { calcularEstimativaLocal } from '../lib/estimativaService';
 
 export const useEstimativa = () => {
   const [loading, setLoading] = useState(false);
@@ -10,12 +10,12 @@ export const useEstimativa = () => {
     setLoading(true);
     setResultado(null);
     try {
-      const response = await api.post('/api/v1/estimar-preco', dados);
-      setResultado(response.data);
-      return response.data;
+      const data = await calcularEstimativaLocal(dados);
+      setResultado(data);
+      return data;
     } catch (error) {
       console.error("Erro ao estimar preço:", error);
-      toast.error(error.response?.data?.message || 'Erro ao calcular a estimativa. Tente novamente.');
+      toast.error('Erro ao calcular a estimativa. Tente novamente.');
       throw error;
     } finally {
       setLoading(false);

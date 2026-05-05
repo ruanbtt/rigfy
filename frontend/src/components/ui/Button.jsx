@@ -18,6 +18,7 @@ export const Button = React.forwardRef(({
     secondary: 'bg-slate-100 text-slate-900 hover:bg-slate-200 focus:ring-slate-500',
     accent: 'bg-accent text-white hover:bg-accent-dark focus:ring-accent',
     ghost: 'hover:bg-slate-100 text-slate-700 hover:text-slate-900 focus:ring-slate-500',
+    outline: 'border border-slate-200 bg-transparent text-slate-700 hover:bg-slate-50 focus:ring-slate-500',
   };
 
   const sizes = {

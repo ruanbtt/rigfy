@@ -1,0 +1,91 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "logout": "Log out"
+  },
+  "navbar": {
+    "newEstimate": "New Estimate",
+    "dashboard": "Dashboard",
+    "login": "Sign in",
+    "register": "Sign up"
+  },
+  "login": {
+    "welcome": "Welcome back",
+    "subtitle": "Enter your details to access your account",
+    "email": "Email Address",
+    "password": "Password",
+    "forgotPassword": "Forgot password?",
+    "signIn": "Sign in",
+    "orContinueWith": "Or continue with",
+    "google": "Google",
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign up for free"
+  },
+  "dashboard": {
+    "title": "My Dashboard",
+    "subtitle": "Manage your hardware valuations and track market trends.",
+    "recentEstimates": "Recent Estimates",
+    "noEstimates": "No estimates generated yet.",
+    "marketTrends": "Market Trends",
+    "date": "Date",
+    "hardware": "Hardware Spec",
+    "price": "Market Avg",
+    "confidence": "Confidence"
+  },
+  "home": {
+    "hero": {
+      "title": "Know the exact value of your hardware",
+      "subtitle": "Rigfy's AI scans thousands of live listings to give you accurate sell prices for any PC, laptop, or individual component.",
+      "cta": "Get a free estimate"
+    },
+    "card": {
+      "live": "Live estimate",
+      "quickSale": "Quick sale",
+      "marketAvg": "Market avg",
+      "topMarket": "Top of market",
+      "footer": "Based on {{count}} listings · Updated today"
+    },
+    "capabilities": {
+      "tag": "Capabilities",
+      "title": "What you can price",
+      "desktop": {
+        "title": "Desktops & AIOs",
+        "desc": "Custom builds, pre-builts, and all-in-one systems accurately evaluated based on combined specs."
+      },
+      "laptop": {
+        "title": "Laptops & MacBooks",
+        "desc": "Gaming laptops to ultrabooks. We factor in exact models, condition, and battery health."
+      },
+      "component": {
+        "title": "Individual Components",
+        "desc": "CPUs, GPUs, RAM, Motherboards. Real-time secondary market values for any specific part."
+      }
+    },
+    "howItWorks": {
+      "title": "How it works",
+      "step1": {
+        "title": "Enter your specs",
+        "desc": "Detail your hardware components and current condition."
+      },
+      "step2": {
+        "title": "AI scans the market",
+        "desc": "Our engine analyzes thousands of live and sold listings."
+      },
+      "step3": {
+        "title": "Receive your valuation",
+        "desc": "Get actionable pricing tiers to sell your hardware fast."
+      }
+    },
+    "stats": {
+      "estimates": "Estimates completed",
+      "listings": "Listings analyzed weekly",
+      "accuracy": "Accuracy vs final sale"
+    },
+    "cta": {
+      "title": "Ready to price your hardware?",
+      "subtitle": "No account needed. First estimate is free.",
+      "button": "Get Started Now"
+    }
+  }
+}

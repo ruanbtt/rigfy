@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '../lib/supabase';
 import { useAuthStore } from '../store/authStore';
 import { Input } from '../components/ui/Input';
@@ -7,6 +8,7 @@ import toast from 'react-hot-toast';
 
 export const Login = () => {
   const { user } = useAuthStore();
+  const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -43,7 +45,8 @@ export const Login = () => {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${window.location.origin}/dashboard`
+        redirectTo: `${window.location.origin}/dashboard`,
+        flowType: 'pkce'
       }
     });
 
@@ -63,13 +66,13 @@ export const Login = () => {
             <Link to="/" className="inline-block font-display font-bold text-2xl tracking-tight mb-6 transition-opacity hover:opacity-80">
               <span className="text-white">Rig</span><span className="text-accent">fy</span>
             </Link>
-            <h2 className="text-2xl font-display font-semibold text-white">Welcome back</h2>
-            <p className="text-white/40 text-sm mt-2 font-light">Enter your details to access your account</p>
+            <h2 className="text-2xl font-display font-semibold text-white">{t('login.welcome')}</h2>
+            <p className="text-white/40 text-sm mt-2 font-light">{t('login.subtitle')}</p>
           </div>
           
           <form className="space-y-5" onSubmit={handleLogin}>
             <div>
-              <label className="block text-xs font-medium text-white/60 mb-1.5 uppercase tracking-wider">Email address</label>
+              <label className="block text-xs font-medium text-white/60 mb-1.5 uppercase tracking-wider">{t('login.email')}</label>
               <input 
                 type="email" 
                 required 
@@ -82,8 +85,8 @@ export const Login = () => {
             
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <label className="block text-xs font-medium text-white/60 uppercase tracking-wider">Password</label>
-                <a href="#" className="text-xs text-accent hover:text-accent-hover transition-colors">Forgot password?</a>
+                <label className="block text-xs font-medium text-white/60 uppercase tracking-wider">{t('login.password')}</label>
+                <a href="#" className="text-xs text-accent hover:text-accent-hover transition-colors">{t('login.forgotPassword')}</a>
               </div>
               <input 
                 type="password" 
@@ -100,13 +103,13 @@ export const Login = () => {
               disabled={loading || googleLoading}
               className="w-full bg-white hover:bg-surface text-black font-semibold py-3 px-4 rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed mt-2"
             >
-              {loading ? 'Signing in...' : 'Sign in'}
+              {loading ? t('common.loading') : t('login.signIn')}
             </button>
           </form>
 
           <div className="mt-6 flex items-center justify-between">
             <span className="border-b border-white/10 w-1/5 lg:w-1/4"></span>
-            <span className="text-xs text-center text-white/40 uppercase tracking-wider">or continue with</span>
+            <span className="text-xs text-center text-white/40 uppercase tracking-wider">{t('login.orContinueWith')}</span>
             <span className="border-b border-white/10 w-1/5 lg:w-1/4"></span>
           </div>
 
@@ -117,7 +120,7 @@ export const Login = () => {
               className="w-full flex items-center justify-center gap-3 bg-primary-light hover:bg-white/[0.05] border border-white/10 text-white font-medium py-3 px-4 rounded-lg transition-all duration-200 disabled:opacity-50"
             >
               {googleLoading ? (
-                <span className="text-sm">Connecting...</span>
+                <span className="text-sm">{t('common.loading')}</span>
               ) : (
                 <>
                   <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -126,16 +129,16 @@ export const Login = () => {
                     <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
                     <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
                   </svg>
-                  <span className="text-sm">Google</span>
+                  <span className="text-sm">{t('login.google')}</span>
                 </>
               )}
             </button>
           </div>
 
           <p className="mt-8 text-center text-sm text-white/40 font-light">
-            Don't have an account?{' '}
+            {t('login.noAccount')}{' '}
             <Link to="/cadastro" className="font-medium text-accent hover:text-accent-hover transition-colors">
-              Sign up for free
+              {t('login.signUp')}
             </Link>
           </p>
         </div>

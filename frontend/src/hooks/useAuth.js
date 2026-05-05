@@ -8,30 +8,67 @@ export const useAuth = () => {
   useEffect(() => {
     let isMounted = true;
     
-    // Obter sessão inicial
-    supabase.auth.getSession().then(({ data: { session }, error }) => {
-      if (!isMounted) return;
-      if (error) {
-        console.error('Error fetching session:', error);
-        clearUser();
-        return;
+    // Verificar sessão atual inicial
+    const checkInitialSession = async () => {
+      // Pequeno delay para evitar o erro de "issued in the future"
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      try {
+        const { data: { session }, error } = await supabase.auth.getSession();
+        if (!isMounted) return;
+        
+        if (session) {
+          console.log("Session found in getSession");
+          setUser(session.user, session);
+        } else {
+          if (error) console.error("Error getting initial session:", error);
+          
+          // Se não houver sessão e não houver token pendente (hash ou query), limpa o estado
+          const hasToken = window.location.hash.includes('access_token=') || 
+                           window.location.search.includes('code=');
+                           
+          if (!hasToken) {
+            clearUser();
+          }
+        }
+      } catch (err) {
+        console.error("Unexpected error in checkInitialSession:", err);
+        if (isMounted) clearUser();
       }
-      if (session) {
-        setUser(session.user, session);
-      } else {
-        // Evita cancelar o loading prematuramente se o Supabase ainda estiver processando o token da URL
-        if (!window.location.hash.includes('access_token=')) {
+    };
+
+    checkInitialSession();
+
+    // Fallback: Se em 3 segundos ainda estiver carregando mas tiver token, tenta forçar
+    const fallbackTimeout = setTimeout(async () => {
+      if (!isMounted) return;
+      const { user, loading } = useAuthStore.getState();
+      const hasToken = window.location.hash.includes('access_token=') || 
+                       window.location.search.includes('code=');
+      
+      if (loading && !user && hasToken) {
+        console.log("Fallback logic triggered - checking session again...");
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session) {
+          setUser(session.user, session);
+        } else {
+          console.error("Auth fallback: No session found, clearing loading state.");
           clearUser();
         }
       }
-    });
+    }, 2000);
 
     // Escutar mudanças de autenticação
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (!isMounted) return;
+      
+      console.log("Auth Event:", event, session ? "Session: YES" : "Session: NO");
+
       if (session) {
         setUser(session.user, session);
-      } else {
+      } else if (event === 'SIGNED_OUT') {
+        clearUser();
+      } else if (event === 'INITIAL_SESSION' && !window.location.hash.includes('access_token=')) {
         clearUser();
       }
     });
@@ -39,6 +76,7 @@ export const useAuth = () => {
     return () => {
       isMounted = false;
       subscription.unsubscribe();
+      clearTimeout(fallbackTimeout);
     };
   }, [setUser, clearUser]);
 };

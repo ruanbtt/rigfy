@@ -1,0 +1,91 @@
+{
+  "common": {
+    "loading": "Carregando...",
+    "error": "Erro",
+    "logout": "Sair"
+  },
+  "navbar": {
+    "newEstimate": "Nova Estimativa",
+    "dashboard": "Painel",
+    "login": "Entrar",
+    "register": "Cadastrar"
+  },
+  "login": {
+    "welcome": "Bem-vindo de volta",
+    "subtitle": "Insira seus dados para acessar sua conta",
+    "email": "E-mail",
+    "password": "Senha",
+    "forgotPassword": "Esqueceu a senha?",
+    "signIn": "Entrar",
+    "orContinueWith": "Ou continue com",
+    "google": "Google",
+    "noAccount": "Não tem uma conta?",
+    "signUp": "Cadastre-se grátis"
+  },
+  "dashboard": {
+    "title": "Meu Painel",
+    "subtitle": "Gerencie suas avaliações de hardware e acompanhe as tendências do mercado.",
+    "recentEstimates": "Estimativas Recentes",
+    "noEstimates": "Nenhuma estimativa gerada ainda.",
+    "marketTrends": "Tendências de Mercado",
+    "date": "Data",
+    "hardware": "Especificação",
+    "price": "Média de Mercado",
+    "confidence": "Confiança"
+  },
+  "home": {
+    "hero": {
+      "title": "Saiba o valor exato do seu hardware",
+      "subtitle": "A IA da Rigfy analisa milhares de anúncios reais para fornecer preços de venda precisos para qualquer PC, notebook ou componente individual.",
+      "cta": "Obter estimativa grátis"
+    },
+    "card": {
+      "live": "Estimativa ao vivo",
+      "quickSale": "Venda rápida",
+      "marketAvg": "Média de mercado",
+      "topMarket": "Topo do mercado",
+      "footer": "Baseado em {{count}} anúncios · Atualizado hoje"
+    },
+    "capabilities": {
+      "tag": "Capacidades",
+      "title": "O que você pode avaliar",
+      "desktop": {
+        "title": "Desktops & AIOs",
+        "desc": "Builds personalizadas, computadores prontos e sistemas all-in-one avaliados com precisão."
+      },
+      "laptop": {
+        "title": "Notebooks & MacBooks",
+        "desc": "De notebooks gamer a ultrabooks. Consideramos modelos exatos, condição e saúde da bateria."
+      },
+      "component": {
+        "title": "Componentes Individuais",
+        "desc": "CPUs, GPUs, RAM, Placas-mãe. Valores de mercado em tempo real para qualquer peça específica."
+      }
+    },
+    "howItWorks": {
+      "title": "Como funciona",
+      "step1": {
+        "title": "Insira as especificações",
+        "desc": "Detalhe seus componentes de hardware e a condição atual."
+      },
+      "step2": {
+        "title": "IA analisa o mercado",
+        "desc": "Nosso motor analisa milhares de anúncios ativos e vendidos."
+      },
+      "step3": {
+        "title": "Receba sua avaliação",
+        "desc": "Obtenha faixas de preço acionáveis para vender seu hardware rápido."
+      }
+    },
+    "stats": {
+      "estimates": "Estimativas concluídas",
+      "listings": "Anúncios analisados semanalmente",
+      "accuracy": "Precisão vs venda final"
+    },
+    "cta": {
+      "title": "Pronto para avaliar seu hardware?",
+      "subtitle": "Nenhuma conta necessária. A primeira estimativa é grátis.",
+      "button": "Começar Agora"
+    }
+  }
+}
