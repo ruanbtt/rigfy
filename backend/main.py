@@ -40,16 +40,25 @@ async def analyze_hardware(image: UploadFile = File(...)):
         image_bytes = await image.read()
         
         prompt = """
-        Analise esta imagem de configurações de sistema (Sobre o PC / System Info). 
-        Extraia as especificações técnicas e retorne APENAS um JSON puro (sem markdown) no seguinte formato:
+        Analise esta imagem de configurações de sistema. 
+        Extraia as especificações e retorne APENAS um JSON puro no formato abaixo.
+        
+        IMPORTANTE: Use EXATAMENTE estes valores para os campos:
+        - brand: "Dell", "Lenovo", "HP", "Asus", "Acer", "Apple", "Samsung" ou "Outro"
+        - type: "Notebook" ou "Desktop"
+        - cpu: "Intel 8ª", "Intel 9ª", "Intel 10ª", "Intel 11ª", "Intel 12ª", "Intel 13ª", "Intel 14ª", 
+               "AMD Ryzen 3000", "AMD Ryzen 5000" ou "AMD Ryzen 7000"
+        - ram: 4, 8, 16, 32 ou 64
+        - year: número (ano provável, ex: 2022)
+
+        JSON:
         {
-          "brand": "Nome da Marca (ex: Dell, Lenovo, Apple, HP, Acer, Asus, Samsung)",
-          "type": "Notebook" ou "Desktop",
-          "cpu": "Geração do Processador (ex: Intel 11ª, AMD Ryzen 5000)",
-          "ram": número (apenas o valor em GB, ex: 8),
-          "year": número (ano provável de lançamento entre 2015 e 2024)
+          "brand": "...",
+          "type": "...",
+          "cpu": "...",
+          "ram": número,
+          "year": número
         }
-        Se não tiver certeza absoluta de algum campo, tente inferir pelo modelo ou retorne o valor mais provável.
         """
 
         # Chama o Gemini
