@@ -17,15 +17,21 @@ export const Estimar = () => {
       
       // Se usuário logado, salva histórico
       if (user && result) {
-        await supabase.from('estimativas').insert({
+        const { error } = await supabase.from('estimativas').insert({
           user_id: user.id,
           hardware_spec: dados,
           preco_min: result.preco_minimo,
           preco_medio: result.preco_medio,
           preco_max: result.preco_maximo,
+          valor_venda_rapida: result.valor_venda_rapida,
+          analise_ia: result.analise_ia,
           confianca_pct: result.confianca_pct,
           modelo_versao: result.modelo_versao
         });
+        
+        if (error) {
+          console.warn("Aviso: Não foi possível salvar alguns campos novos no Supabase. Verifique se as colunas 'analise_ia' e 'valor_venda_rapida' existem.", error);
+        }
       }
     } catch (error) {
       // Erro já tratado no hook com toast

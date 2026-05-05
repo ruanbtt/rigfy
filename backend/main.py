@@ -68,8 +68,50 @@ async def analyze_hardware(image: UploadFile = File(...)):
         print(f"Error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
-# Placeholder para o Algoritmo de Precificação (Próximo passo)
 @app.post("/calculate-price")
 async def calculate_price(data: dict):
-    # Aqui entrará a lógica que vamos construir juntos
-    return {"message": "Algoritmo de precificação em breve"}
+    if not GEMINI_API_KEY:
+        raise HTTPException(status_code=500, detail="Gemini API Key not configured")
+    
+    try:
+        # Extrai os dados do corpo da requisição
+        marca = data.get('marca')
+        tipo = data.get('tipo')
+        cpu = data.get('cpu_geracao')
+        ram = data.get('ram_gb')
+        storage = f"{data.get('storage_gb')}GB {data.get('storage_tipo')}"
+        ano = data.get('ano_lancamento')
+        estado = data.get('estado_conservacao') # 1 a 5
+        cidade = data.get('cidade') or "Brasil (Geral)"
+
+        prompt = f"""
+        Você é um especialista em precificação de hardware usado no Brasil.
+        Calcule o valor justo para o seguinte equipamento:
+        - Marca: {marca}
+        - Tipo: {tipo}
+        - Processador: {cpu}
+        - RAM: {ram}GB
+        - Armazenamento: {storage}
+        - Ano de Lançamento: {ano}
+        - Estado de Conservação: {estado}/5 (onde 5 é perfeito e 1 é ruim)
+        - Localidade: {cidade}
+
+        Considere a desvalorização tecnológica de 2024 e os preços praticados em OLX e Mercado Livre.
+        Retorne APENAS um JSON puro (sem markdown) no formato:
+        {{
+          "valor_mercado": número (valor justo para venda direta),
+          "valor_venda_rapida": número (valor para vender em 24h),
+          "valor_revenda": número (valor que um lojista pagaria),
+          "analise": "Uma breve explicação do porquê desses valores em português."
+        }}
+        """
+
+        response = model.generate_content(prompt)
+        cleaned_response = response.text.strip().replace('```json', '').replace('```', '')
+        result = json.loads(cleaned_response)
+        
+        return result
+
+    except Exception as e:
+        print(f"Pricing Error: {e}")
+        raise HTTPException(status_code=500, detail="Erro ao calcular preço")
