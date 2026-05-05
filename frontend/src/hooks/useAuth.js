@@ -68,8 +68,12 @@ export const useAuth = () => {
         setUser(session.user, session);
       } else if (event === 'SIGNED_OUT') {
         clearUser();
-      } else if (event === 'INITIAL_SESSION' && !window.location.hash.includes('access_token=')) {
-        clearUser();
+      } else if (event === 'INITIAL_SESSION') {
+        const hasHashToken = window.location.hash.includes('access_token=');
+        const hasCodeParam = window.location.search.includes('code=');
+        if (!hasHashToken && !hasCodeParam) {
+          clearUser();
+        }
       }
     });
 
