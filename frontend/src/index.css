@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans bg-primary text-surface m-0 p-0;
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .tech-grid {
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 40px; /* Apenas linhas horizontais subtis (1px, 3% opacidade) */
+  }
+  .tech-grid-horizontal {
+    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 80px;
+  }
+  .bg-radial-glow {
+    background: radial-gradient(circle at 30% 50%, rgba(0, 201, 141, 0.08), transparent 60%);
+  }
+  .glass-card {
+    background: rgba(14, 19, 24, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08); /* Usando 1px pois 0.5px pode ter problemas em algumas telas */
+  }
+}
