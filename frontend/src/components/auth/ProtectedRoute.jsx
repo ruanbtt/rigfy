@@ -5,7 +5,6 @@ import { LoadingSpinner } from '../ui/LoadingSpinner';
 
 export const ProtectedRoute = () => {
   const { user, loading } = useAuthStore();
-  const hasToken = window.location.hash.includes('access_token=');
 
   if (loading) {
     return (
