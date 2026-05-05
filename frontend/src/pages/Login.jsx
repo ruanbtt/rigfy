@@ -46,7 +46,7 @@ export const Login = () => {
       provider: 'google',
       options: {
         redirectTo: `${window.location.origin}/dashboard`,
-        flowType: 'pkce'
+        flowType: 'implicit'
       }
     });
 
