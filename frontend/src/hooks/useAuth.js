@@ -56,7 +56,7 @@ export const useAuth = () => {
           clearUser();
         }
       }
-    }, 2000);
+    }, 5000);
 
     // Escutar mudanças de autenticação
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
